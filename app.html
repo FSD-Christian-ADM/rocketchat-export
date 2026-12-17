@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rocket.Chat · Local Export</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body><main class="setup">
+<header class="brand"><span class="logo">↗</span><div><strong>RC / EXPORT</strong><small>YOUR CONVERSATIONS, KEPT CLOSE.</small></div><span class="pill">LOCAL ONLY</span></header>
+<section class="intro"><span class="eyebrow">YOUR WORKSPACE ARCHIVE</span><h1>A home for<br>every conversation<span class="accent">.</span></h1><p>Bring your Rocket.Chat history with you. Choose your chats, export their stories, and browse them on your own machine.</p></section>
+<section class="card" id="connection"><div class="section-title"><span class="step">01</span><div><h2>Connect your workspace</h2><p>Enter the credentials for your own Rocket.Chat account.</p></div></div>
+<form id="connect-form">
+<label>Workspace URL<input name="url" type="url" placeholder="https://chat.example.com" required autocomplete="url"></label>
+<div class="fields"><label>User ID<input name="userId" placeholder="Your Rocket.Chat user ID" required autocomplete="off"></label><label>Personal access token / API key<input name="token" type="password" placeholder="Paste your API token" required autocomplete="off"></label></div>
+<details class="token-help">
+<summary>How do I create a Rocket.Chat API token?</summary>
+<ol>
+<li>Open your Rocket.Chat workspace. Click your profile picture and choose <strong>Profile → Personal Access Tokens</strong>.</li>
+<li>Enter a name such as <strong>RC Export</strong> and click <strong>Add</strong>. Verify with your password or two-factor code in Rocket.Chat if prompted.</li>
+<li>Copy the <strong>User ID</strong> and <strong>Access Token</strong> from the confirmation dialog before closing it. Rocket.Chat shows the token only once.</li>
+<li>Enter the workspace URL, user ID and token in this form, then click <strong>Connect workspace</strong>.</li>
+</ol>
+<p>If the menu is missing or you cannot create a token, contact your workspace administrator. See the <a href="https://docs.rocket.chat/docs/manage-personal-access-tokens" target="_blank" rel="noopener noreferrer">Rocket.Chat guide to personal access tokens</a>.</p>
+</details>
+<p class="hint">Credentials remain in memory until you disconnect or stop the server.</p>
+<button class="primary" id="connect-button" type="submit">Connect workspace <span>→</span></button>
+</form><div id="identity" hidden></div></section>
+<div id="notice" role="status" aria-live="polite"></div>
+<section class="card" id="selection" hidden><div class="section-title"><span class="step">02</span><div><h2>Choose your conversations</h2><p>Messages, threads, reactions, and the details that give them context.</p></div></div>
+<div class="toolbar"><input id="room-filter" type="search" placeholder="Filter conversations…" aria-label="Filter conversations"><button id="select-all" type="button">Select all</button><button id="select-none" type="button">Clear</button></div>
+<div id="groups"></div><div class="export-bar"><span id="selected-count"></span><button id="export" class="primary" type="button">Export now ↗</button></div>
+<p class="hint">Attachments become placeholders. External Giphy content is click-to-load. JSON and a standalone HTML viewer are saved inside this project.</p></section>
+<section class="card" id="progress" hidden aria-live="polite"><h2 id="job-title">Building your archive</h2><progress id="meter" max="1" value="0"></progress><p id="job-detail"></p><div id="results"></div></section>
+<footer>Built for Rocket.Chat 8.5.1 · No cloud storage · No attachment downloads</footer>
+</main></body></html>
